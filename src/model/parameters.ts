@@ -9,6 +9,7 @@ export interface ShapeDefinition {
 export const SHAPES: readonly ShapeDefinition[] = [
   { type: 'cube', label: 'Cube' },
   { type: 'slope', label: 'Slope' },
+  { type: 'internal-slope', label: 'Internal Slope' },
   { type: 'corner-slope', label: 'Corner Slope' },
   { type: 'pyramid', label: 'Pyramid' },
 ]

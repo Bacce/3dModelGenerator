@@ -82,6 +82,43 @@ export function buildCornerSlopeGeometry(
   ])
 }
 
+/**
+ * Concave counterpart of the corner slope: full-height square walls at -X
+ * and -Z, and two sloped faces dropping from those wall tops inward to the
+ * bottom corner at +X/+Z. Bottom and both walls stay rectangular (square
+ * when the dimensions match), the slope is internal.
+ */
+export function buildInternalSlopeGeometry(
+  width: number,
+  height: number,
+  depth: number,
+): FacetedGeometry {
+  const x = width / 2
+  const z = depth / 2
+  const vertices: Vec3[] = [
+    [-x, 0, -z], // 0 base A
+    [x, 0, -z], // 1 base B
+    [x, 0, z], // 2 base C, low corner
+    [-x, 0, z], // 3 base D
+    [-x, height, -z], // 4 wall corner above A
+    [x, height, -z], // 5 wall top above B
+    [-x, height, z], // 6 wall top above D
+  ]
+
+  return buildFaceted(vertices, [
+    [0, 1, 2], // bottom
+    [0, 2, 3], // bottom
+    [0, 4, 5], // wall -Z
+    [0, 5, 1], // wall -Z
+    [0, 3, 6], // wall -X
+    [0, 6, 4], // wall -X
+    [4, 2, 5], // slope down to C
+    [4, 6, 2], // slope down to C
+    [1, 5, 2], // side +X
+    [3, 2, 6], // side +Z
+  ])
+}
+
 /** Square base on the ground with the apex centred above it. */
 export function buildPyramidGeometry(
   width: number,

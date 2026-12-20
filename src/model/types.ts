@@ -1,4 +1,9 @@
-export type ShapeType = 'cube' | 'slope' | 'corner-slope' | 'pyramid'
+export type ShapeType =
+  | 'cube'
+  | 'slope'
+  | 'internal-slope'
+  | 'corner-slope'
+  | 'pyramid'
 
 /** Editable dimensions shared by every shape. */
 export interface ModelDimensions {
