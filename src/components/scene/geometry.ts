@@ -52,6 +52,65 @@ function buildFaceted(
   return geometry
 }
 
+/**
+ * Mirrors a non-indexed geometry on X, Y and/or Z. X flips about the YZ plane
+ * and Z about the XY plane (the shapes are centred on x = 0 and z = 0); Y
+ * flips about the XZ plane through the vertical midpoint, so the model stays
+ * on the ground. Winding is reversed for an odd number of flips and normals
+ * are mirrored, so every face still points out.
+ */
+export function mirrorGeometry(
+  source: THREE.BufferGeometry,
+  mirror: Readonly<{ x: boolean; y: boolean; z: boolean }>,
+): THREE.BufferGeometry {
+  const { x, y, z } = mirror
+  if (!x && !y && !z) return source
+
+  const geometry = source.clone()
+  geometry.computeBoundingBox()
+  const top = geometry.boundingBox?.max.y ?? 0
+
+  const position = geometry.getAttribute('position')
+  const normal = geometry.getAttribute('normal')
+  for (let index = 0; index < position.count; index += 1) {
+    if (x) {
+      position.setX(index, -position.getX(index))
+      normal.setX(index, -normal.getX(index))
+    }
+    if (y) {
+      position.setY(index, top - position.getY(index))
+      normal.setY(index, -normal.getY(index))
+    }
+    if (z) {
+      position.setZ(index, -position.getZ(index))
+      normal.setZ(index, -normal.getZ(index))
+    }
+  }
+  position.needsUpdate = true
+  normal.needsUpdate = true
+
+  // Each reflection flips the winding; an odd number reverses it.
+  const flips = (x ? 1 : 0) + (y ? 1 : 0) + (z ? 1 : 0)
+  if (flips % 2 === 1) {
+    for (const name of Object.keys(geometry.attributes)) {
+      const attribute = geometry.getAttribute(name) as THREE.BufferAttribute
+      const { array, count, itemSize } = attribute
+      for (let triangle = 0; triangle < count; triangle += 3) {
+        const first = (triangle + 1) * itemSize
+        const second = (triangle + 2) * itemSize
+        for (let component = 0; component < itemSize; component += 1) {
+          const temp = array[first + component]
+          array[first + component] = array[second + component]
+          array[second + component] = temp
+        }
+      }
+      attribute.needsUpdate = true
+    }
+  }
+
+  return geometry
+}
+
 /** Box resting on the ground plane, spanning `height` upwards from y = 0. */
 export function buildCubeGeometry(
   width: number,

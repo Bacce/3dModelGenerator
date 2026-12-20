@@ -3,6 +3,7 @@ import type { ModelParamsController } from '../../model/useModelParams'
 import { ColorField } from '../controls/ColorField'
 import { NumberField } from '../controls/NumberField'
 import { ShapeSelector } from '../controls/ShapeSelector'
+import { ToggleField } from '../controls/ToggleField'
 import './ControlPanel.css'
 
 interface ControlPanelProps {
@@ -49,6 +50,25 @@ export function ControlPanel({ params }: ControlPanelProps) {
             />
           ))}
         </div>
+      </fieldset>
+
+      <fieldset className="control-panel__group">
+        <legend className="control-panel__legend">Orientation</legend>
+        <ToggleField
+          label="Mirror X"
+          checked={draft.mirrorX}
+          onChange={(mirrorX) => setParam('mirrorX', mirrorX)}
+        />
+        <ToggleField
+          label="Mirror Y"
+          checked={draft.mirrorY}
+          onChange={(mirrorY) => setParam('mirrorY', mirrorY)}
+        />
+        <ToggleField
+          label="Mirror Z"
+          checked={draft.mirrorZ}
+          onChange={(mirrorZ) => setParam('mirrorZ', mirrorZ)}
+        />
       </fieldset>
 
       <fieldset className="control-panel__group">

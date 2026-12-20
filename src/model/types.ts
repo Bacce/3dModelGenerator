@@ -34,5 +34,11 @@ export interface FaceColors {
 
 export interface ModelParams extends ModelDimensions {
   shape: ShapeType
+  /** Mirror the built model across the YZ plane (X -> -X). */
+  mirrorX: boolean
+  /** Mirror the built model vertically, flipped in place (Y -> maxY - Y). */
+  mirrorY: boolean
+  /** Mirror the built model across the XY plane (Z -> -Z). */
+  mirrorZ: boolean
   faceColors: FaceColors
 }

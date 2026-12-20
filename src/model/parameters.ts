@@ -73,6 +73,9 @@ export const DEFAULT_PARAMS: ModelParams = {
   height: 1,
   depth: 1,
   heightDifference: 0.5,
+  mirrorX: false,
+  mirrorY: false,
+  mirrorZ: false,
   faceColors: {
     top: '#4caf50',
     bottom: '#8b5e34',
