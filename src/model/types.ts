@@ -4,8 +4,9 @@ export type ShapeType =
   | 'internal-slope'
   | 'corner-slope'
   | 'pyramid'
+  | 'bridge'
 
-/** Editable dimensions shared by every shape. */
+/** Editable dimensions. All but `heightDifference` apply to every shape. */
 export interface ModelDimensions {
   /** Size along X, in world units. */
   width: number
@@ -13,6 +14,12 @@ export interface ModelDimensions {
   height: number
   /** Size along Z, in world units. */
   depth: number
+  /**
+   * Bridge only: how far the -X end is lifted above the ground, in world
+   * units. The +X end stays on the ground, so the top and the underside both
+   * slope by this much. 0 makes the bridge identical to a cube.
+   */
+  heightDifference: number
 }
 
 /** CSS color per face orientation, split by the surface normal's Y component. */

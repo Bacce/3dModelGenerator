@@ -88,6 +88,49 @@ export function buildCubeGeometry(
 }
 
 /**
+ * Box with one end raised: the -X end sits `heightDifference` above the
+ * ground while the +X end rests on it, so top and underside slope in
+ * parallel and both ends keep the same `height`. With a zero difference it
+ * is a cube.
+ */
+export function buildBridgeGeometry(
+  width: number,
+  height: number,
+  depth: number,
+  heightDifference: number,
+): THREE.BufferGeometry {
+  const x = width / 2
+  const z = depth / 2
+  const lift = heightDifference
+  const high = lift + height
+  const vertices: Vec3[] = [
+    [-x, lift, -z], // 0 base A, raised end
+    [x, 0, -z], // 1 base B, grounded end
+    [x, 0, z], // 2 base C, grounded end
+    [-x, lift, z], // 3 base D, raised end
+    [-x, high, -z], // 4 top A, raised end
+    [x, height, -z], // 5 top B, grounded end
+    [x, height, z], // 6 top C, grounded end
+    [-x, high, z], // 7 top D, raised end
+  ]
+
+  return buildFaceted(vertices, [
+    [0, 1, 2], // bottom
+    [0, 2, 3], // bottom
+    [4, 6, 5], // top slope
+    [4, 7, 6], // top slope
+    [3, 2, 6], // side +Z
+    [3, 6, 7], // side +Z
+    [1, 0, 4], // side -Z
+    [1, 4, 5], // side -Z
+    [2, 1, 5], // side +X
+    [2, 5, 6], // side +X
+    [0, 3, 7], // side -X
+    [0, 7, 4], // side -X
+  ])
+}
+
+/**
  * Square base on the ground with one apex above a base corner.
  * Two faces rise vertically from the walls at that corner, two slope
  * down to the opposite corner.

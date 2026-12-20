@@ -17,17 +17,20 @@ export const SHAPES: readonly ShapeDefinition[] = [
   { type: 'internal-slope', label: 'Internal Slope' },
   { type: 'corner-slope', label: 'Corner Slope' },
   { type: 'pyramid', label: 'Pyramid' },
+  { type: 'bridge', label: 'Bridge' },
 ]
 
 export interface ParameterDefinition {
   key: keyof ModelDimensions
-  /** Axial caption shown above the input. */
-  axis: 'X' | 'Y' | 'Z'
+  /** Short caption shown above the input. */
+  axis: string
   /** Accessible name for the input. */
   label: string
   min: number
   max: number
   step: number
+  /** Shapes the parameter applies to; omitted means every shape. */
+  shapes?: readonly ShapeType[]
 }
 
 /**
@@ -39,6 +42,15 @@ export const PARAMETERS: readonly ParameterDefinition[] = [
   { key: 'width', axis: 'X', label: 'Width (X)', min: 0.1, max: 10, step: 0.1 },
   { key: 'height', axis: 'Y', label: 'Height (Y)', min: 0.1, max: 10, step: 0.1 },
   { key: 'depth', axis: 'Z', label: 'Depth (Z)', min: 0.1, max: 10, step: 0.1 },
+  {
+    key: 'heightDifference',
+    axis: 'ΔY',
+    label: 'Height difference (ΔY)',
+    min: 0,
+    max: 10,
+    step: 0.1,
+    shapes: ['bridge'],
+  },
 ]
 
 export interface FaceColorDefinition {
@@ -58,6 +70,7 @@ export const DEFAULT_PARAMS: ModelParams = {
   width: 1,
   height: 1,
   depth: 1,
+  heightDifference: 0.5,
   faceColors: {
     top: '#4caf50',
     bottom: '#8b5e34',

@@ -33,7 +33,10 @@ export function ControlPanel({ params }: ControlPanelProps) {
       <fieldset className="control-panel__group">
         <legend className="control-panel__legend">Dimensions</legend>
         <div className="control-panel__dimensions">
-          {PARAMETERS.map((parameter) => (
+          {PARAMETERS.filter(
+            (parameter) =>
+              !parameter.shapes || parameter.shapes.includes(draft.shape),
+          ).map((parameter) => (
             <NumberField
               key={parameter.key}
               axis={parameter.axis}
