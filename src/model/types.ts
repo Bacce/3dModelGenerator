@@ -5,6 +5,7 @@ export type ShapeType =
   | 'corner-slope'
   | 'pyramid'
   | 'bridge'
+  | 'bridge-side'
 
 /** Editable dimensions. All but `heightDifference` apply to every shape. */
 export interface ModelDimensions {
@@ -15,9 +16,10 @@ export interface ModelDimensions {
   /** Size along Z, in world units. */
   depth: number
   /**
-   * Bridge only: how far the -X end is lifted above the ground, in world
-   * units. The +X end stays on the ground, so the top and the underside both
-   * slope by this much. 0 makes the bridge identical to a cube.
+   * Bridge and bridge side only: how far the -X end is lifted above the
+   * ground, in world units. The +X end stays on the ground, so the top and
+   * the underside both slope by this much. 0 makes the bridge identical to a
+   * cube.
    */
   heightDifference: number
 }

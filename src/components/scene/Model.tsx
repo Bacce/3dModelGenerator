@@ -1,5 +1,6 @@
 import type { ModelParams } from '../../model/types'
 import { Bridge } from './Bridge'
+import { BridgeSide } from './BridgeSide'
 import { CornerSlope } from './CornerSlope'
 import { Cube } from './Cube'
 import { InternalSlope } from './InternalSlope'
@@ -26,5 +27,7 @@ export function Model({ params }: ModelProps) {
       return <Pyramid params={params} faceColors={faceColors} />
     case 'bridge':
       return <Bridge params={params} faceColors={faceColors} />
+    case 'bridge-side':
+      return <BridgeSide params={params} faceColors={faceColors} />
   }
 }

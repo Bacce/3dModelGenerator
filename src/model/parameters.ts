@@ -18,6 +18,7 @@ export const SHAPES: readonly ShapeDefinition[] = [
   { type: 'corner-slope', label: 'Corner Slope' },
   { type: 'pyramid', label: 'Pyramid' },
   { type: 'bridge', label: 'Bridge' },
+  { type: 'bridge-side', label: 'Bridge Side' },
 ]
 
 export interface ParameterDefinition {
@@ -49,7 +50,7 @@ export const PARAMETERS: readonly ParameterDefinition[] = [
     min: 0,
     max: 10,
     step: 0.1,
-    shapes: ['bridge'],
+    shapes: ['bridge', 'bridge-side'],
   },
 ]
 

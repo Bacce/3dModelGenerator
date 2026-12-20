@@ -131,6 +131,43 @@ export function buildBridgeGeometry(
 }
 
 /**
+ * Triangular-plan counterpart of the bridge: the plan is a right triangle
+ * whose pointy corner sits at -X/-Z and whose grounded edge spans +X, so the
+ * base and the top are triangles. Both slope in parallel with the same
+ * `heightDifference` lift as the bridge; with zero it is a triangular prism.
+ */
+export function buildBridgeSideGeometry(
+  width: number,
+  height: number,
+  depth: number,
+  heightDifference: number,
+): THREE.BufferGeometry {
+  const x = width / 2
+  const z = depth / 2
+  const lift = heightDifference
+  const high = lift + height
+  const vertices: Vec3[] = [
+    [-x, lift, -z], // 0 base apex, raised corner
+    [x, 0, -z], // 1 base B, grounded end
+    [x, 0, z], // 2 base C, grounded end
+    [-x, high, -z], // 3 top apex, raised corner
+    [x, height, -z], // 4 top B, grounded end
+    [x, height, z], // 5 top C, grounded end
+  ]
+
+  return buildFaceted(vertices, [
+    [0, 1, 2], // bottom
+    [3, 5, 4], // top
+    [0, 4, 1], // side -Z
+    [0, 3, 4], // side -Z
+    [1, 5, 2], // side +X
+    [1, 4, 5], // side +X
+    [2, 3, 0], // side, hypotenuse
+    [2, 5, 3], // side, hypotenuse
+  ])
+}
+
+/**
  * Square base on the ground with one apex above a base corner.
  * Two faces rise vertically from the walls at that corner, two slope
  * down to the opposite corner.
