@@ -1,0 +1,47 @@
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.color-field__input {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: var(--input-bg, transparent);
+  border: 1px solid var(--border, #ccc);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.color-field__input::-webkit-color-swatch-wrapper {
+  padding: 0.2rem;
+}
+
+.color-field__input::-webkit-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+
+.color-field__input::-moz-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+
+.color-field__input:focus-visible {
+  outline: 2px solid var(--accent, #646cff);
+  outline-offset: 1px;
+}
+
+.color-field__label {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.color-field__value {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted, #555);
+}

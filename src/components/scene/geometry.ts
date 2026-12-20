@@ -1,10 +1,7 @@
+import * as THREE from 'three'
+
 type Vec3 = readonly [x: number, y: number, z: number]
 type Face = readonly [a: number, b: number, c: number]
-
-export interface FacetedGeometry {
-  positions: Float32Array
-  normals: Float32Array
-}
 
 /**
  * Expands indexed vertices + outward-wound triangles into a non-indexed
@@ -13,7 +10,7 @@ export interface FacetedGeometry {
 function buildFaceted(
   vertices: readonly Vec3[],
   faces: readonly Face[],
-): FacetedGeometry {
+): THREE.BufferGeometry {
   const positions = new Float32Array(faces.length * 9)
   const normals = new Float32Array(faces.length * 9)
 
@@ -49,7 +46,45 @@ function buildFaceted(
     }
   })
 
-  return { positions, normals }
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3))
+  return geometry
+}
+
+/** Box resting on the ground plane, spanning `height` upwards from y = 0. */
+export function buildCubeGeometry(
+  width: number,
+  height: number,
+  depth: number,
+): THREE.BufferGeometry {
+  const x = width / 2
+  const z = depth / 2
+  const vertices: Vec3[] = [
+    [-x, 0, -z], // 0 base A
+    [x, 0, -z], // 1 base B
+    [x, 0, z], // 2 base C
+    [-x, 0, z], // 3 base D
+    [-x, height, -z], // 4 top A
+    [x, height, -z], // 5 top B
+    [x, height, z], // 6 top C
+    [-x, height, z], // 7 top D
+  ]
+
+  return buildFaceted(vertices, [
+    [0, 1, 2], // bottom
+    [0, 2, 3], // bottom
+    [4, 6, 5], // top
+    [4, 7, 6], // top
+    [3, 2, 6], // side +Z
+    [3, 6, 7], // side +Z
+    [1, 0, 4], // side -Z
+    [1, 4, 5], // side -Z
+    [2, 1, 5], // side +X
+    [2, 5, 6], // side +X
+    [0, 3, 7], // side -X
+    [0, 7, 4], // side -X
+  ])
 }
 
 /**
@@ -61,7 +96,7 @@ export function buildCornerSlopeGeometry(
   width: number,
   height: number,
   depth: number,
-): FacetedGeometry {
+): THREE.BufferGeometry {
   const x = width / 2
   const z = depth / 2
   const vertices: Vec3[] = [
@@ -92,7 +127,7 @@ export function buildInternalSlopeGeometry(
   width: number,
   height: number,
   depth: number,
-): FacetedGeometry {
+): THREE.BufferGeometry {
   const x = width / 2
   const z = depth / 2
   const vertices: Vec3[] = [
@@ -124,7 +159,7 @@ export function buildPyramidGeometry(
   width: number,
   height: number,
   depth: number,
-): FacetedGeometry {
+): THREE.BufferGeometry {
   const x = width / 2
   const z = depth / 2
   const vertices: Vec3[] = [

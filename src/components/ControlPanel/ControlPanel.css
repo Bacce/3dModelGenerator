@@ -39,6 +39,12 @@
   gap: 0.5rem;
 }
 
+.control-panel__colors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
 .control-panel__generate {
   padding: 0.55rem 1rem;
   font: inherit;

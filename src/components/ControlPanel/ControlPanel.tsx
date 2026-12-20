@@ -1,5 +1,6 @@
-import { PARAMETERS } from '../../model/parameters'
+import { FACE_COLOR_DEFINITIONS, PARAMETERS } from '../../model/parameters'
 import type { ModelParamsController } from '../../model/useModelParams'
+import { ColorField } from '../controls/ColorField'
 import { NumberField } from '../controls/NumberField'
 import { ShapeSelector } from '../controls/ShapeSelector'
 import './ControlPanel.css'
@@ -9,7 +10,7 @@ interface ControlPanelProps {
 }
 
 export function ControlPanel({ params }: ControlPanelProps) {
-  const { draft, setParam, generate } = params
+  const { draft, setParam, setFaceColor, generate } = params
 
   return (
     <form
@@ -42,6 +43,20 @@ export function ControlPanel({ params }: ControlPanelProps) {
               max={parameter.max}
               step={parameter.step}
               onChange={(value) => setParam(parameter.key, value)}
+            />
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="control-panel__group">
+        <legend className="control-panel__legend">Face colors</legend>
+        <div className="control-panel__colors">
+          {FACE_COLOR_DEFINITIONS.map((definition) => (
+            <ColorField
+              key={definition.key}
+              label={definition.label}
+              value={draft.faceColors[definition.key]}
+              onChange={(color) => setFaceColor(definition.key, color)}
             />
           ))}
         </div>

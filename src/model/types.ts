@@ -15,6 +15,14 @@ export interface ModelDimensions {
   depth: number
 }
 
+/** CSS color per face orientation, split by the surface normal's Y component. */
+export interface FaceColors {
+  top: string
+  bottom: string
+  side: string
+}
+
 export interface ModelParams extends ModelDimensions {
   shape: ShapeType
+  faceColors: FaceColors
 }

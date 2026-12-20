@@ -10,16 +10,18 @@ interface ModelProps {
 }
 
 export function Model({ params }: ModelProps) {
+  const faceColors = params.faceColors
+
   switch (params.shape) {
     case 'cube':
-      return <Cube params={params} />
+      return <Cube params={params} faceColors={faceColors} />
     case 'slope':
-      return <Slope params={params} />
+      return <Slope params={params} faceColors={faceColors} />
     case 'internal-slope':
-      return <InternalSlope params={params} />
+      return <InternalSlope params={params} faceColors={faceColors} />
     case 'corner-slope':
-      return <CornerSlope params={params} />
+      return <CornerSlope params={params} faceColors={faceColors} />
     case 'pyramid':
-      return <Pyramid params={params} />
+      return <Pyramid params={params} faceColors={faceColors} />
   }
 }

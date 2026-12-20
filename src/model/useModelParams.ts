@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { DEFAULT_PARAMS } from './parameters'
-import type { ModelParams } from './types'
+import type { FaceColors, ModelParams } from './types'
 
 export interface ModelParamsController {
   /** Values currently shown in the controls (edited but not applied yet). */
@@ -11,6 +11,7 @@ export interface ModelParamsController {
     key: K,
     value: ModelParams[K],
   ) => void
+  setFaceColor: (key: keyof FaceColors, color: string) => void
   generate: () => void
 }
 
@@ -27,9 +28,19 @@ export function useModelParams(
     [],
   )
 
+  const setFaceColor = useCallback(
+    (key: keyof FaceColors, color: string) => {
+      setDraft((current) => ({
+        ...current,
+        faceColors: { ...current.faceColors, [key]: color },
+      }))
+    },
+    [],
+  )
+
   const generate = useCallback(() => {
     setApplied(draft)
   }, [draft])
 
-  return { draft, applied, setParam, generate }
+  return { draft, applied, setParam, setFaceColor, generate }
 }

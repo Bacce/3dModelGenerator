@@ -1,17 +1,19 @@
-import type { ModelDimensions } from '../../model/types'
-import { ModelMaterial } from './ModelMaterial'
+import { useMemo } from 'react'
+import type { FaceColors, ModelDimensions } from '../../model/types'
+import { buildCubeGeometry } from './geometry'
+import { ModelMesh } from './ModelMesh'
 
 interface CubeProps {
   params: ModelDimensions
+  faceColors: FaceColors
 }
 
-export function Cube({ params }: CubeProps) {
+export function Cube({ params, faceColors }: CubeProps) {
   const { width, height, depth } = params
-
-  return (
-    <mesh position={[0, height / 2, 0]} castShadow receiveShadow>
-      <boxGeometry args={[width, height, depth]} />
-      <ModelMaterial />
-    </mesh>
+  const geometry = useMemo(
+    () => buildCubeGeometry(width, height, depth),
+    [width, height, depth],
   )
+
+  return <ModelMesh geometry={geometry} faceColors={faceColors} />
 }

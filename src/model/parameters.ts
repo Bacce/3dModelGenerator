@@ -1,4 +1,9 @@
-import type { ModelDimensions, ModelParams, ShapeType } from './types'
+import type {
+  FaceColors,
+  ModelDimensions,
+  ModelParams,
+  ShapeType,
+} from './types'
 
 export interface ShapeDefinition {
   type: ShapeType
@@ -36,9 +41,26 @@ export const PARAMETERS: readonly ParameterDefinition[] = [
   { key: 'depth', axis: 'Z', label: 'Depth (Z)', min: 0.1, max: 10, step: 0.1 },
 ]
 
+export interface FaceColorDefinition {
+  key: keyof FaceColors
+  label: string
+}
+
+/** Editable face colors; the control panel renders one picker per entry. */
+export const FACE_COLOR_DEFINITIONS: readonly FaceColorDefinition[] = [
+  { key: 'top', label: 'Top' },
+  { key: 'bottom', label: 'Bottom' },
+  { key: 'side', label: 'Sides' },
+]
+
 export const DEFAULT_PARAMS: ModelParams = {
   shape: 'cube',
   width: 1,
   height: 1,
   depth: 1,
+  faceColors: {
+    top: '#4caf50',
+    bottom: '#8b5e34',
+    side: '#8b5e34',
+  },
 }

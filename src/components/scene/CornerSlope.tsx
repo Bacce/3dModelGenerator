@@ -1,18 +1,19 @@
 import { useMemo } from 'react'
-import type { ModelDimensions } from '../../model/types'
-import { FacetedMesh } from './FacetedMesh'
+import type { FaceColors, ModelDimensions } from '../../model/types'
 import { buildCornerSlopeGeometry } from './geometry'
+import { ModelMesh } from './ModelMesh'
 
 interface CornerSlopeProps {
   params: ModelDimensions
+  faceColors: FaceColors
 }
 
-export function CornerSlope({ params }: CornerSlopeProps) {
+export function CornerSlope({ params, faceColors }: CornerSlopeProps) {
   const { width, height, depth } = params
   const geometry = useMemo(
     () => buildCornerSlopeGeometry(width, height, depth),
     [width, height, depth],
   )
 
-  return <FacetedMesh {...geometry} />
+  return <ModelMesh geometry={geometry} faceColors={faceColors} />
 }

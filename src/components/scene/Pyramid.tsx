@@ -1,18 +1,19 @@
 import { useMemo } from 'react'
-import type { ModelDimensions } from '../../model/types'
-import { FacetedMesh } from './FacetedMesh'
+import type { FaceColors, ModelDimensions } from '../../model/types'
 import { buildPyramidGeometry } from './geometry'
+import { ModelMesh } from './ModelMesh'
 
 interface PyramidProps {
   params: ModelDimensions
+  faceColors: FaceColors
 }
 
-export function Pyramid({ params }: PyramidProps) {
+export function Pyramid({ params, faceColors }: PyramidProps) {
   const { width, height, depth } = params
   const geometry = useMemo(
     () => buildPyramidGeometry(width, height, depth),
     [width, height, depth],
   )
 
-  return <FacetedMesh {...geometry} />
+  return <ModelMesh geometry={geometry} faceColors={faceColors} />
 }
