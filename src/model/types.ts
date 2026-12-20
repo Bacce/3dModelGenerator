@@ -6,6 +6,7 @@ export type ShapeType =
   | 'pyramid'
   | 'bridge'
   | 'bridge-side'
+  | 'bridge-side-inverse'
 
 /** Editable dimensions. All but `heightDifference` apply to every shape. */
 export interface ModelDimensions {

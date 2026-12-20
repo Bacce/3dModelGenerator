@@ -19,6 +19,7 @@ export const SHAPES: readonly ShapeDefinition[] = [
   { type: 'pyramid', label: 'Pyramid' },
   { type: 'bridge', label: 'Bridge' },
   { type: 'bridge-side', label: 'Bridge Side' },
+  { type: 'bridge-side-inverse', label: 'Bridge Side Inverse' },
 ]
 
 export interface ParameterDefinition {
@@ -50,7 +51,7 @@ export const PARAMETERS: readonly ParameterDefinition[] = [
     min: 0,
     max: 10,
     step: 0.1,
-    shapes: ['bridge', 'bridge-side'],
+    shapes: ['bridge', 'bridge-side', 'bridge-side-inverse'],
   },
 ]
 

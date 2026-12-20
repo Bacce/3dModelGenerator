@@ -168,6 +168,43 @@ export function buildBridgeSideGeometry(
 }
 
 /**
+ * Vertical mirror of the bridge side: the pointy -X/-Z corner rests on the
+ * ground while the full-depth +X edge is lifted by `heightDifference`, so the
+ * base and top triangles slope up towards +X. Zero lift gives the same
+ * triangular prism as the bridge side.
+ */
+export function buildBridgeSideInverseGeometry(
+  width: number,
+  height: number,
+  depth: number,
+  heightDifference: number,
+): THREE.BufferGeometry {
+  const x = width / 2
+  const z = depth / 2
+  const lift = heightDifference
+  const high = lift + height
+  const vertices: Vec3[] = [
+    [-x, 0, -z], // 0 base apex, grounded corner
+    [x, lift, -z], // 1 base B, raised end
+    [x, lift, z], // 2 base C, raised end
+    [-x, height, -z], // 3 top apex, grounded corner
+    [x, high, -z], // 4 top B, raised end
+    [x, high, z], // 5 top C, raised end
+  ]
+
+  return buildFaceted(vertices, [
+    [0, 1, 2], // bottom
+    [3, 5, 4], // top
+    [0, 4, 1], // side -Z
+    [0, 3, 4], // side -Z
+    [1, 5, 2], // side +X
+    [1, 4, 5], // side +X
+    [2, 3, 0], // side, hypotenuse
+    [2, 5, 3], // side, hypotenuse
+  ])
+}
+
+/**
  * Square base on the ground with one apex above a base corner.
  * Two faces rise vertically from the walls at that corner, two slope
  * down to the opposite corner.
