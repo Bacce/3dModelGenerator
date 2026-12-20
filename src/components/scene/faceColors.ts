@@ -7,6 +7,27 @@ import type { FaceColors } from '../../model/types'
  */
 const AXIS_THRESHOLD = 0.5
 
+/** Rec. 709 luminance weights, applied in linear-sRGB. */
+const LUMINANCE = [0.2126, 0.7152, 0.0722] as const
+
+function toGreyscale(css: string): string {
+  const { r, g, b } = new THREE.Color(css)
+  const luminance = LUMINANCE[0] * r + LUMINANCE[1] * g + LUMINANCE[2] * b
+  return new THREE.Color(luminance, luminance, luminance).getStyle()
+}
+
+/**
+ * Greyscale twin of the face colors, used by the flat preview. Keeps the
+ * orientation shading (top/bottom/side) but drops every hue.
+ */
+export function greyscaleFaceColors(colors: FaceColors): FaceColors {
+  return {
+    top: toGreyscale(colors.top),
+    bottom: toGreyscale(colors.bottom),
+    side: toGreyscale(colors.side),
+  }
+}
+
 /**
  * Writes one color per vertex into the geometry's `color` attribute, picking
  * the color from the flat face normal. Reuses the existing attribute when the

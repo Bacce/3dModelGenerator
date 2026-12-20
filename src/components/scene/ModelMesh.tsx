@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import type * as THREE from 'three'
 import type { FaceColors } from '../../model/types'
-import { applyFaceColors } from './faceColors'
+import { useDisplayMode } from './displayMode'
+import { applyFaceColors, greyscaleFaceColors } from './faceColors'
 import { ModelMaterial } from './ModelMaterial'
 
 interface ModelMeshProps {
@@ -19,10 +20,17 @@ export function ModelMesh({
   position,
   castShadow = true,
 }: ModelMeshProps) {
+  const mode = useDisplayMode()
+  // Flat preview is a greyscale render; textured keeps the configured hues.
+  const shownColors = useMemo(
+    () => (mode === 'flat' ? greyscaleFaceColors(faceColors) : faceColors),
+    [mode, faceColors],
+  )
+
   const coloredGeometry = useMemo(() => {
-    applyFaceColors(geometry, faceColors)
+    applyFaceColors(geometry, shownColors)
     return geometry
-  }, [geometry, faceColors])
+  }, [geometry, shownColors])
 
   return (
     <mesh

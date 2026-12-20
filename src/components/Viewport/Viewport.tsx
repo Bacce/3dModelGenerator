@@ -1,6 +1,7 @@
-import { Html, OrbitControls } from '@react-three/drei'
-import { Canvas } from '@react-three/fiber'
-import { useState } from 'react'
+import { OrbitControls } from '@react-three/drei'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useMemo, useRef, useState, type RefObject } from 'react'
+import * as THREE from 'three'
 import type { ModelParams } from '../../model/types'
 import { DisplayModeContext, type DisplayMode } from '../scene/displayMode'
 import { Model } from '../scene/Model'
@@ -13,10 +14,12 @@ interface ViewportProps {
 
 const AXIS_LENGTH = 1.5
 
+type AxisKey = 'x' | 'y' | 'z'
+
 interface AxisLabel {
   label: string
   position: [number, number, number]
-  axis: 'x' | 'y' | 'z'
+  axis: AxisKey
 }
 
 const AXES: AxisLabel[] = [
@@ -25,23 +28,41 @@ const AXES: AxisLabel[] = [
   { label: 'Z', position: [0, 0, AXIS_LENGTH + 0.15], axis: 'z' },
 ]
 
-function AxisLabels() {
-  return AXES.map(({ label, position, axis }) => (
-    <Html
-      key={label}
-      position={position}
-      center
-      pointerEvents="none"
-      wrapperClass="viewport__axis"
-      className={`viewport__axis-label viewport__axis-label--${axis}`}
-    >
-      {label}
-    </Html>
-  ))
+type AxisLabelRefs = Record<AxisKey, RefObject<HTMLDivElement | null>>
+
+/**
+ * Projects the axis label anchors to screen space every frame and moves the
+ * DOM labels outside the Canvas. Plain DOM beats drei's `<Html>` here: each
+ * `<Html>` mounts its own React root, and the first one loses its content.
+ */
+function AxisLabelProjector({ labelRefs }: { labelRefs: AxisLabelRefs }) {
+  const { camera, size } = useThree()
+  const projected = useMemo(() => new THREE.Vector3(), [])
+
+  useFrame(() => {
+    camera.updateMatrixWorld()
+    for (const { position, axis } of AXES) {
+      const element = labelRefs[axis].current
+      if (!element) continue
+      projected.set(...position).project(camera)
+      const x = ((projected.x + 1) / 2) * size.width
+      const y = ((1 - projected.y) / 2) * size.height
+      // oxlint-disable-next-line react/immutability -- DOM labels are owned by Viewport, not Canvas
+      element.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
+      element.style.visibility = projected.z > 1 ? 'hidden' : 'visible'
+    }
+  })
+
+  return null
 }
 
 export function Viewport({ params }: ViewportProps) {
   const [displayMode, setDisplayMode] = useState<DisplayMode>('flat')
+  const labelRefs: AxisLabelRefs = {
+    x: useRef<HTMLDivElement>(null),
+    y: useRef<HTMLDivElement>(null),
+    z: useRef<HTMLDivElement>(null),
+  }
 
   return (
     <>
@@ -63,9 +84,20 @@ export function Viewport({ params }: ViewportProps) {
         </DisplayModeContext>
         <gridHelper args={[20, 20, '#3a3f4b', '#262a33']} />
         <axesHelper args={[AXIS_LENGTH]} />
-        <AxisLabels />
+        <AxisLabelProjector labelRefs={labelRefs} />
         <OrbitControls makeDefault />
       </Canvas>
+      <div className="viewport__axes">
+        {AXES.map(({ label, axis }) => (
+          <div
+            key={label}
+            ref={labelRefs[axis]}
+            className={`viewport__axis-label viewport__axis-label--${axis}`}
+          >
+            {label}
+          </div>
+        ))}
+      </div>
       <div className="viewport__display-mode">
         <DisplayModeSelector value={displayMode} onChange={setDisplayMode} />
       </div>
