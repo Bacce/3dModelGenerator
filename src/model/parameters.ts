@@ -15,6 +15,9 @@ export const SHAPES: readonly ShapeDefinition[] = [
 
 export interface ParameterDefinition {
   key: keyof ModelDimensions
+  /** Axial caption shown above the input. */
+  axis: 'X' | 'Y' | 'Z'
+  /** Accessible name for the input. */
   label: string
   min: number
   max: number
@@ -27,9 +30,9 @@ export interface ParameterDefinition {
  * the control panel and the scene pick it up automatically.
  */
 export const PARAMETERS: readonly ParameterDefinition[] = [
-  { key: 'width', label: 'Width (X)', min: 0.1, max: 10, step: 0.1 },
-  { key: 'height', label: 'Height (Y)', min: 0.1, max: 10, step: 0.1 },
-  { key: 'depth', label: 'Depth (Z)', min: 0.1, max: 10, step: 0.1 },
+  { key: 'width', axis: 'X', label: 'Width (X)', min: 0.1, max: 10, step: 0.1 },
+  { key: 'height', axis: 'Y', label: 'Height (Y)', min: 0.1, max: 10, step: 0.1 },
+  { key: 'depth', axis: 'Z', label: 'Depth (Z)', min: 0.1, max: 10, step: 0.1 },
 ]
 
 export const DEFAULT_PARAMS: ModelParams = {

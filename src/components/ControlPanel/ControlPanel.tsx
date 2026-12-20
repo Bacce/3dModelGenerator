@@ -31,17 +31,20 @@ export function ControlPanel({ params }: ControlPanelProps) {
 
       <fieldset className="control-panel__group">
         <legend className="control-panel__legend">Dimensions</legend>
-        {PARAMETERS.map((parameter) => (
-          <NumberField
-            key={parameter.key}
-            label={parameter.label}
-            value={draft[parameter.key]}
-            min={parameter.min}
-            max={parameter.max}
-            step={parameter.step}
-            onChange={(value) => setParam(parameter.key, value)}
-          />
-        ))}
+        <div className="control-panel__dimensions">
+          {PARAMETERS.map((parameter) => (
+            <NumberField
+              key={parameter.key}
+              axis={parameter.axis}
+              label={parameter.label}
+              value={draft[parameter.key]}
+              min={parameter.min}
+              max={parameter.max}
+              step={parameter.step}
+              onChange={(value) => setParam(parameter.key, value)}
+            />
+          ))}
+        </div>
       </fieldset>
 
       <button className="control-panel__generate" type="submit">

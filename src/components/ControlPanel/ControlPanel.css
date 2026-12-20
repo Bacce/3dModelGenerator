@@ -34,6 +34,11 @@
 }
 
 
+.control-panel__dimensions {
+  display: flex;
+  gap: 0.5rem;
+}
+
 .control-panel__generate {
   padding: 0.55rem 1rem;
   font: inherit;

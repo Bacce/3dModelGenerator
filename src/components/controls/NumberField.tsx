@@ -1,5 +1,8 @@
 import './NumberField.css'
 interface NumberFieldProps {
+  /** Short caption shown above the input, e.g. the axis. */
+  axis: string
+  /** Accessible name for the input, e.g. "Width (X)". */
   label: string
   value: number
   min: number
@@ -9,6 +12,7 @@ interface NumberFieldProps {
 }
 
 export function NumberField({
+  axis,
   label,
   value,
   min,
@@ -18,10 +22,11 @@ export function NumberField({
 }: NumberFieldProps) {
   return (
     <label className="number-field">
-      <span className="number-field__label">{label}</span>
+      <span className="number-field__label">{axis}</span>
       <input
         className="number-field__input"
         type="number"
+        aria-label={label}
         value={value}
         min={min}
         max={max}
