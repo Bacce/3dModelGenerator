@@ -1,0 +1,109 @@
+type Vec3 = readonly [x: number, y: number, z: number]
+type Face = readonly [a: number, b: number, c: number]
+
+export interface FacetedGeometry {
+  positions: Float32Array
+  normals: Float32Array
+}
+
+/**
+ * Expands indexed vertices + outward-wound triangles into a non-indexed
+ * buffer with one flat normal per face.
+ */
+function buildFaceted(
+  vertices: readonly Vec3[],
+  faces: readonly Face[],
+): FacetedGeometry {
+  const positions = new Float32Array(faces.length * 9)
+  const normals = new Float32Array(faces.length * 9)
+
+  faces.forEach(([a, b, c], faceIndex) => {
+    const va = vertices[a]
+    const vb = vertices[b]
+    const vc = vertices[c]
+
+    const abx = vb[0] - va[0]
+    const aby = vb[1] - va[1]
+    const abz = vb[2] - va[2]
+    const acx = vc[0] - va[0]
+    const acy = vc[1] - va[1]
+    const acz = vc[2] - va[2]
+
+    let nx = aby * acz - abz * acy
+    let ny = abz * acx - abx * acz
+    let nz = abx * acy - aby * acx
+    const length = Math.hypot(nx, ny, nz) || 1
+    nx /= length
+    ny /= length
+    nz /= length
+
+    const offset = faceIndex * 9
+    for (const [index, vertex] of [va, vb, vc].entries()) {
+      const base = offset + index * 3
+      positions[base] = vertex[0]
+      positions[base + 1] = vertex[1]
+      positions[base + 2] = vertex[2]
+      normals[base] = nx
+      normals[base + 1] = ny
+      normals[base + 2] = nz
+    }
+  })
+
+  return { positions, normals }
+}
+
+/**
+ * Square base on the ground with one apex above a base corner.
+ * Two faces rise vertically from the walls at that corner, two slope
+ * down to the opposite corner.
+ */
+export function buildCornerSlopeGeometry(
+  width: number,
+  height: number,
+  depth: number,
+): FacetedGeometry {
+  const x = width / 2
+  const z = depth / 2
+  const vertices: Vec3[] = [
+    [-x, 0, -z], // 0 base A
+    [x, 0, -z], // 1 base B
+    [x, 0, z], // 2 base C
+    [-x, 0, z], // 3 base D
+    [-x, height, -z], // 4 apex above A
+  ]
+
+  return buildFaceted(vertices, [
+    [0, 1, 2], // bottom
+    [0, 2, 3], // bottom
+    [0, 4, 1], // vertical wall, -Z
+    [0, 3, 4], // vertical wall, -X
+    [4, 2, 1], // slope +X
+    [4, 3, 2], // slope +Z
+  ])
+}
+
+/** Square base on the ground with the apex centred above it. */
+export function buildPyramidGeometry(
+  width: number,
+  height: number,
+  depth: number,
+): FacetedGeometry {
+  const x = width / 2
+  const z = depth / 2
+  const vertices: Vec3[] = [
+    [-x, 0, -z], // 0 base A
+    [x, 0, -z], // 1 base B
+    [x, 0, z], // 2 base C
+    [-x, 0, z], // 3 base D
+    [0, height, 0], // 4 apex
+  ]
+
+  return buildFaceted(vertices, [
+    [0, 1, 2], // bottom
+    [0, 2, 3], // bottom
+    [4, 1, 0], // side -Z
+    [4, 2, 1], // side +X
+    [4, 3, 2], // side +Z
+    [4, 0, 3], // side -X
+  ])
+}

@@ -1,0 +1,32 @@
+.shape-selector {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+}
+
+.shape-selector__option {
+  padding: 0.45rem 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text-muted, #555);
+  background: var(--input-bg, transparent);
+  border: 1px solid var(--border, #ccc);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.shape-selector__option:hover {
+  color: inherit;
+  border-color: var(--accent, #646cff);
+}
+
+.shape-selector__option[aria-pressed='true'] {
+  color: #fff;
+  background: var(--accent, #646cff);
+  border-color: var(--accent, #646cff);
+}
+
+.shape-selector__option:focus-visible {
+  outline: 2px solid var(--accent, #646cff);
+  outline-offset: 2px;
+}
