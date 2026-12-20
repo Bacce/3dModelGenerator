@@ -4,6 +4,7 @@ import { ColorField } from '../controls/ColorField'
 import { NumberField } from '../controls/NumberField'
 import { ShapeSelector } from '../controls/ShapeSelector'
 import { ToggleField } from '../controls/ToggleField'
+import { ExportButton } from '../Export/ExportButton'
 import './ControlPanel.css'
 
 interface ControlPanelProps {
@@ -85,9 +86,12 @@ export function ControlPanel({ params }: ControlPanelProps) {
         </div>
       </fieldset>
 
-      <button className="control-panel__generate" type="submit">
-        Generate
-      </button>
+      <div className="control-panel__actions">
+        <button className="control-panel__generate" type="submit">
+          Generate
+        </button>
+        <ExportButton params={params.applied} />
+      </div>
     </form>
   )
 }

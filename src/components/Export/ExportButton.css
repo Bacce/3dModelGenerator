@@ -1,0 +1,35 @@
+.export-button {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.export-button__format {
+  padding: 0.55rem 0.5rem;
+  font: inherit;
+  color: var(--text, #e6e8ec);
+  background: var(--input-bg, #22262e);
+  border: 1px solid var(--border, #2c313a);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.export-button__action {
+  flex: 1;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text, #e6e8ec);
+  background: transparent;
+  border: 1px solid var(--border, #2c313a);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.export-button__action:hover {
+  border-color: var(--accent, #646cff);
+}
+
+.export-button__action:focus-visible {
+  outline: 2px solid var(--accent, #646cff);
+  outline-offset: 2px;
+}

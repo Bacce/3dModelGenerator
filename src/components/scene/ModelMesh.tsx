@@ -2,12 +2,10 @@ import { useMemo } from 'react'
 import type * as THREE from 'three'
 import type { FaceColors } from '../../model/types'
 import { applyFaceColors } from './faceColors'
-import { mirrorGeometry } from './geometry'
 import { ModelMaterial } from './ModelMaterial'
-import { useMirrorX, useMirrorY, useMirrorZ } from './mirrorMode'
 
 interface ModelMeshProps {
-  /** Ground-based geometry; the model sits on y = 0. */
+  /** Ground-based geometry, already oriented by the mirror settings. */
   geometry: THREE.BufferGeometry
   faceColors: FaceColors
   position?: [number, number, number]
@@ -21,19 +19,10 @@ export function ModelMesh({
   position,
   castShadow = true,
 }: ModelMeshProps) {
-  const mirrorX = useMirrorX()
-  const mirrorY = useMirrorY()
-  const mirrorZ = useMirrorZ()
-
-  const orientedGeometry = useMemo(
-    () => mirrorGeometry(geometry, { x: mirrorX, y: mirrorY, z: mirrorZ }),
-    [geometry, mirrorX, mirrorY, mirrorZ],
-  )
-
   const coloredGeometry = useMemo(() => {
-    applyFaceColors(orientedGeometry, faceColors)
-    return orientedGeometry
-  }, [orientedGeometry, faceColors])
+    applyFaceColors(geometry, faceColors)
+    return geometry
+  }, [geometry, faceColors])
 
   return (
     <mesh

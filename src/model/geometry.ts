@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import type { ModelDimensions, ModelParams, ShapeType } from './types'
 
 type Vec3 = readonly [x: number, y: number, z: number]
 type Face = readonly [a: number, b: number, c: number]
@@ -354,4 +355,61 @@ export function buildPyramidGeometry(
     [4, 3, 2], // side +Z
     [4, 0, 3], // side -X
   ])
+}
+
+/**
+ * Wedge: rectangular base (width × depth) on the ground, triangular
+ * cross-section rising from the +X edge to full height at the -X edge.
+ */
+export function buildSlopeGeometry(
+  width: number,
+  height: number,
+  depth: number,
+): THREE.BufferGeometry {
+  const profile = new THREE.Shape()
+  profile.moveTo(-width / 2, 0)
+  profile.lineTo(width / 2, 0)
+  profile.lineTo(-width / 2, height)
+  profile.closePath()
+  const extruded = new THREE.ExtrudeGeometry(profile, {
+    depth,
+    bevelEnabled: false,
+  })
+  // ExtrudeGeometry grows along +Z from 0; centre it on the Z axis.
+  extruded.translate(0, 0, -depth / 2)
+  return extruded
+}
+
+/**
+ * One builder per shape. `Record<ShapeType, …>` makes the compiler require a
+ * builder whenever a shape type is added.
+ */
+const SHAPE_BUILDERS: Record<
+  ShapeType,
+  (dimensions: ModelDimensions) => THREE.BufferGeometry
+> = {
+  cube: ({ width, height, depth }) => buildCubeGeometry(width, height, depth),
+  slope: ({ width, height, depth }) => buildSlopeGeometry(width, height, depth),
+  'internal-slope': ({ width, height, depth }) =>
+    buildInternalSlopeGeometry(width, height, depth),
+  'corner-slope': ({ width, height, depth }) =>
+    buildCornerSlopeGeometry(width, height, depth),
+  pyramid: ({ width, height, depth }) =>
+    buildPyramidGeometry(width, height, depth),
+  bridge: ({ width, height, depth, heightDifference }) =>
+    buildBridgeGeometry(width, height, depth, heightDifference),
+  'bridge-side': ({ width, height, depth, heightDifference }) =>
+    buildBridgeSideGeometry(width, height, depth, heightDifference),
+  'bridge-side-inverse': ({ width, height, depth, heightDifference }) =>
+    buildBridgeSideInverseGeometry(width, height, depth, heightDifference),
+}
+
+/** Geometry of the generated model, oriented as it appears in the viewport. */
+export function buildModelGeometry(params: ModelParams): THREE.BufferGeometry {
+  const geometry = SHAPE_BUILDERS[params.shape](params)
+  return mirrorGeometry(geometry, {
+    x: params.mirrorX,
+    y: params.mirrorY,
+    z: params.mirrorZ,
+  })
 }

@@ -10,7 +10,7 @@ export interface ShapeDefinition {
   label: string
 }
 
-/** Every shape the generator can build. Add the type, the label, and a scene component. */
+/** Every shape the generator can build. Add the type, the label, and a builder in geometry.ts. */
 export const SHAPES: readonly ShapeDefinition[] = [
   { type: 'cube', label: 'Cube' },
   { type: 'slope', label: 'Slope' },
